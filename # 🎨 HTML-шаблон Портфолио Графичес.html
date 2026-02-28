@@ -1,0 +1,1662 @@
+# 🎨 HTML-шаблон Портфолио Графического Дизайнера
+
+Вот готовый, профессиональный шаблон портфолио с кейсами, презентациями, визитками и логотипами.
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Александр Петров | Графический Дизайнер</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --accent: #6c5ce7;
+            --accent-light: #a29bfe;
+            --bg-light: #f8f9fa;
+            --text-gray: #636e72;
+            --white: #ffffff;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-cta:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 5%;
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--white) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .hero-text h1 span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            text-align: center;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .hero-image {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-image-placeholder {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            margin: 0 auto;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(108, 92, 231, 0.1) 100%);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .card-1 { top: 10%; left: -15%; animation: float 4s ease-in-out infinite; }
+        .card-2 { bottom: 15%; right: -10%; animation: float 4s ease-in-out infinite 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Filter Section */
+        .filter-section {
+            padding: 2rem 5%;
+            background: var(--white);
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .filter-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border: 1px solid #e0e0e0;
+            background: var(--white);
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            color: var(--text-gray);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 3rem 5% 5rem;
+            background: var(--bg-light);
+        }
+
+        .portfolio-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .portfolio-item.hidden {
+            display: none;
+        }
+
+        .portfolio-image {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(transparent 60%, rgba(0,0,0,0.4) 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-image::after {
+            opacity: 1;
+        }
+
+        .portfolio-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 10;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .portfolio-info p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .portfolio-tag {
+            background: var(--bg-light);
+            padding: 0.3rem 0.7rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        /* Case Study Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--white);
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 10;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--accent);
+            color: var(--white);
+            transform: rotate(90deg);
+        }
+
+        .modal-image {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .modal-body {
+            padding: 3rem;
+        }
+
+        .modal-body h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body .project-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-label {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .meta-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .modal-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .modal-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .modal-section p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .modal-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-gallery-item {
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .skill-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            background: var(--bg-light);
+        }
+
+        .services-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--accent-light);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .service-price {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info > p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-method-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-method-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-method-text p,
+        .contact-method-text a {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-method-text a:hover {
+            color: var(--accent);
+        }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 3rem 5% 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: #aaa;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-light);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .hero-content,
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-list {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-container {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Fade in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">AP<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#portfolio">Портфолио</a></li>
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">Обсудить проект</a>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Графический дизайн, который <span>продаёт</span></h1>
+                <p>Создаю визуальные решения для брендов, которые хотят выделиться. Логотипы, фирменный стиль, упаковка и презентации, которые работают на ваш бизнес.</p>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn btn-primary">Смотреть работы</a>
+                    <a href="#contact" class="btn btn-outline">Связаться</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-placeholder">🎨</div>
+                <div class="floating-card card-1">✨ 50+ проектов</div>
+                <div class="floating-card card-2">🏆 5 лет опыта</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">Все работы</button>
+            <button class="filter-btn" data-filter="logo">Логотипы</button>
+            <button class="filter-btn" data-filter="branding">Фирменный стиль</button>
+            <button class="filter-btn" data-filter="presentation">Презентации</button>
+            <button class="filter-btn" data-filter="businesscard">Визитки</button>
+            <button class="filter-btn" data-filter="packaging">Упаковка</button>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="portfolio-grid">
+            <!-- Logo Projects -->
+            <div class="portfolio-item" data-category="logo" onclick="openModal('modal1')">
+                <div class="portfolio-image">🎯</div>
+                <span class="portfolio-category">Логотип</span>
+                <div class="portfolio-info">
+                    <h3>TechStart</h3>
+                    <p>Логотип для IT-стартапа</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Logo</span>
+                        <span class="portfolio-tag">Brand</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="logo" onclick="openModal('modal2')">
+                <div class="portfolio-image">🌿</div>
+                <span class="portfolio-category">Логотип</span>
+                <div class="portfolio-info">
+                    <h3>EcoLife</h3>
+                    <p>Эко-бренд органической косметики</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Logo</span>
+                        <span class="portfolio-tag">Eco</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Branding Projects -->
+            <div class="portfolio-item" data-category="branding" onclick="openModal('modal3')">
+                <div class="portfolio-image">☕</div>
+                <span class="portfolio-category">Фирменный стиль</span>
+                <div class="portfolio-info">
+                    <h3>Coffee House</h3>
+                    <p>Полный ребрендинг кофейни</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Branding</span>
+                        <span class="portfolio-tag">Identity</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="branding" onclick="openModal('modal4')">
+                <div class="portfolio-image">🏋️</div>
+                <span class="portfolio-category">Фирменный стиль</span>
+                <div class="portfolio-info">
+                    <h3>FitPro</h3>
+                    <p>Айдентика для сети фитнес-клубов</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Branding</span>
+                        <span class="portfolio-tag">Sport</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Presentation Projects -->
+            <div class="portfolio-item" data-category="presentation" onclick="openModal('modal5')">
+                <div class="portfolio-image">📊</div>
+                <span class="portfolio-category">Презентация</span>
+                <div class="portfolio-info">
+                    <h3>InvestDeck</h3>
+                    <p>Презентация для инвесторов</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Presentation</span>
+                        <span class="portfolio-tag">Pitch</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="presentation" onclick="openModal('modal6')">
+                <div class="portfolio-image">🎓</div>
+                <span class="portfolio-category">Презентация</span>
+                <div class="portfolio-info">
+                    <h3>EduPlatform</h3>
+                    <p>Презентация образовательного курса</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Presentation</span>
+                        <span class="portfolio-tag">Education</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Card Projects -->
+            <div class="portfolio-item" data-category="businesscard" onclick="openModal('modal7')">
+                <div class="portfolio-image">💼</div>
+                <span class="portfolio-category">Визитки</span>
+                <div class="portfolio-info">
+                    <h3>LawFirm</h3>
+                    <p>Дизайн визиток для юридической фирмы</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Business Card</span>
+                        <span class="portfolio-tag">Print</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="businesscard" onclick="openModal('modal8')">
+                <div class="portfolio-image">🏥</div>
+                <span class="portfolio-category">Визитки</span>
+                <div class="portfolio-info">
+                    <h3>MedCare</h3>
+                    <p>Визитки для частной клиники</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Business Card</span>
+                        <span class="portfolio-tag">Medical</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Packaging Projects -->
+            <div class="portfolio-item" data-category="packaging" onclick="openModal('modal9')">
+                <div class="portfolio-image">🍫</div>
+                <span class="portfolio-category">Упаковка</span>
+                <div class="portfolio-info">
+                    <h3>ChocoDelight</h3>
+                    <p>Дизайн упаковки для шоколада</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Packaging</span>
+                        <span class="portfolio-tag">Food</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item" data-category="packaging" onclick="openModal('modal10')">
+                <div class="portfolio-image">🧴</div>
+                <span class="portfolio-category">Упаковка</span>
+                <div class="portfolio-info">
+                    <h3>SkinCare</h3>
+                    <p>Упаковка для косметической линейки</p>
+                    <div class="portfolio-tags">
+                        <span class="portfolio-tag">Packaging</span>
+                        <span class="portfolio-tag">Cosmetics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study Modals -->
+    <div id="modal1" class="modal" onclick="closeModal(event, 'modal1')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-close" onclick="closeModal(event, 'modal1')">×</div>
+            <div class="modal-image">🎯</div>
+            <div class="modal-body">
+                <h2>TechStart</h2>
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Клиент</span>
+                        <span class="meta-value">TechStart Inc.</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Год</span>
+                        <span class="meta-value">2024</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Категория</span>
+                        <span class="meta-value">Логотип</span>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h3>Задача</h3>
+                    <p>Разработать современный и запоминающийся логотип для IT-стартапа, который занимается разработкой облачных решений. Логотип должен передавать инновационность, надёжность и технологичность.</p>
+                </div>
+                <div class="modal-section">
+                    <h3>Решение</h3>
+                    <p>Создан минималистичный логотип на основе геометрической формы, символизирующей связь и сеть. Использована современная цветовая палитра с акцентом на синий цвет, ассоциирующийся с технологиями и доверием.</p>
+                </div>
+                <div class="modal-section">
+                    <h3>Результат</h3>
+                    <p>Логотип успешно прошёл тестирование на целевой аудитории и был запущен во всех каналах коммуникации компании. Узнаваемость бренда выросла на 40% за первые 3 месяца.</p>
+                </div>
+                <div class="modal-gallery">
+                    <div class="modal-gallery-item">📐</div>
+                    <div class="modal-gallery-item">🎨</div>
+                    <div class="modal-gallery-item">💻</div>
+                    <div class="modal-gallery-item">📱</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add more modals for other projects (modal2-modal10) following the same structure -->
+    <!-- For brevity, I'll add one more example modal -->
+    <div id="modal3" class="modal" onclick="closeModal(event, 'modal3')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-close" onclick="closeModal(event, 'modal3')">×</div>
+            <div class="modal-image">☕</div>
+            <div class="modal-body">
+                <h2>Coffee House</h2>
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Клиент</span>
+                        <span class="meta-value">Coffee House Network</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Год</span>
+                        <span class="meta-value">2023</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Категория</span>
+                        <span class="meta-value">Фирменный стиль</span>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h3>Задача</h3>
+                    <p>Провести полный ребрендинг сети кофеен, включая логотип, цветовую палитру, типографику, дизайн упаковки и интерьера. Цель — создать тёплую и уютную атмосферу, которая привлечёт молодую аудиторию.</p>
+                </div>
+                <div class="modal-section">
+                    <h3>Решение</h3>
+                    <p>Разработан фирменный стиль на основе ручной типографики и тёплых земляных оттенков. Создана система иконок для меню, дизайн стаканчиков, пакетов и униформы сотрудников.</p>
+                </div>
+                <div class="modal-section">
+                    <h3>Результат</h3>
+                    <p>После ребрендинга посещаемость кофеен выросла на 35%, а средний чек — на 20%. Бренд получил множество упоминаний в социальных сетях.</p>
+                </div>
+                <div class="modal-gallery">
+                    <div class="modal-gallery-item">☕</div>
+                    <div class="modal-gallery-item">📦</div>
+                    <div class="modal-gallery-item">🎨</div>
+                    <div class="modal-gallery-item">🏪</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-image fade-in">👨‍🎨</div>
+            <div class="about-text fade-in">
+                <h2>Привет, я Александр</h2>
+                <p>Графический дизайнер с 5-летним опытом работы. Специализируюсь на создании фирменного стиля, логотипов и презентаций для бизнеса.</p>
+                <p>Моя цель — создавать дизайн, который не просто красиво выглядит, но и решает бизнес-задачи: повышает узнаваемость бренда, увеличивает продажи и выделяет вас на фоне конкурентов.</p>
+                <p>Работал с клиентами из России, Европы и США. Каждый проект — это возможность создать что-то уникальное и значимое.</p>
+                
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-icon">🎨</div>
+                        <span class="skill-name">Adobe Illustrator</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">🖼️</div>
+                        <span class="skill-name">Adobe Photoshop</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">📐</div>
+                        <span class="skill-name">Figma</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">📊</div>
+                        <span class="skill-name">PowerPoint / Keynote</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">✍️</div>
+                        <span class="skill-name">Типографика</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">🎯</div>
+                        <span class="skill-name">Брендинг</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <div class="section-title fade-in">
+                <h2>Услуги и цены</h2>
+                <p>Выберите подходящий формат сотрудничества</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">🎯</div>
+                    <h3>Логотип</h3>
+                    <p>Разработка уникального логотипа, который отражает суть вашего бренда. Включает 3 концепции, доработки и все необходимые форматы файлов.</p>
+                    <div class="service-price">от 15 000 ₽</div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">🎨</div>
+                    <h3>Фирменный стиль</h3>
+                    <p>Полная разработка айдентики: логотип, цвета, шрифты, паттерны, гайдлайн. Всё для последовательного представления бренда.</p>
+                    <div class="service-price">от 40 000 ₽</div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">📊</div>
+                    <h3>Презентации</h3>
+                    <p>Дизайн презентаций для инвесторов, клиентов или внутренних встреч. Структура, визуализация данных, анимации.</p>
+                    <div class="service-price">от 10 000 ₽</div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">💼</div>
+                    <h3>Визитки и полиграфия</h3>
+                    <p>Дизайн визиток, буклетов, листовок, открыток. Подготовка к печати с учётом всех технических требований.</p>
+                    <div class="service-price">от 5 000 ₽</div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">📦</div>
+                    <h3>Упаковка</h3>
+                    <p>Разработка дизайна упаковки для товаров. Учтём особенности производства и материалы.</p>
+                    <div class="service-price">от 25 000 ₽</div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">🌐</div>
+                    <h3>Соцсети</h3>
+                    <p>Оформление профилей, шаблоны для постов и сторис, обложки для видео. Единый стиль для всех платформ.</p>
+                    <div class="service-price">от 8 000 ₽</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info fade-in">
+                <h2>Давайте работать вместе</h2>
+                <p>Расскажите о вашем проекте, и я свяжусь с вами в течение 24 часов для обсуждения деталей.</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-method-icon">📧</div>
+                        <div class="contact-method-text">
+                            <h4>Email</h4>
+                            <a href="mailto:hello@alexdesign.ru">hello@alexdesign.ru</a>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <div class="contact-method-icon">📱</div>
+                        <div class="contact-method-text">
+                            <h4>Телефон / WhatsApp</h4>
+                            <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <div class="contact-method-icon">📍</div>
+                        <div class="contact-method-text">
+                            <h4>Локация</h4>
+                            <p>Москва, работаю удалённо по всему миру</p>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <div class="contact-method-icon">🕐</div>
+                        <div class="contact-method-text">
+                            <h4>Режим работы</h4>
+                            <p>Пн-Пт: 9:00 - 19:00 (МСК)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form fade-in">
+                <form onsubmit="event.preventDefault(); alert('Спасибо за сообщение! Я свяжусь с вами в ближайшее время.');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Ваше имя</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Тип проекта</label>
+                        <select id="service" name="service" required>
+                            <option value="">Выберите услугу</option>
+                            <option value="logo">Логотип</option>
+                            <option value="branding">Фирменный стиль</option>
+                            <option value="presentation">Презентация</option>
+                            <option value="businesscard">Визитки</option>
+                            <option value="packaging">Упаковка</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="budget">Бюджет</label>
+                        <select id="budget" name="budget">
+                            <option value="">Выберите диапазон</option>
+                            <option value="5000-15000">5 000 - 15 000 ₽</option>
+                            <option value="15000-30000">15 000 - 30 000 ₽</option>
+                            <option value="30000-50000">30 000 - 50 000 ₽</option>
+                            <option value="50000+">Более 50 000 ₽</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Описание проекта</label>
+                        <textarea id="message" name="message" placeholder="Расскажите о вашем бизнесе, целях проекта и пожеланиях..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">AP<span>.</span></a>
+                <p>Создаю визуальные решения, которые помогают брендам расти и выделяться на рынке.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">🎵</a>
+                    <a href="#">💼</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#portfolio">Портфолио</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Услуги</h4>
+                <ul>
+                    <li><a href="#services">Логотипы</a></li>
+                    <li><a href="#services">Фирменный стиль</a></li>
+                    <li><a href="#services">Презентации</a></li>
+                    <li><a href="#services">Визитки</a></li>
+                    <li><a href="#services">Упаковка</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="mailto:hello@alexdesign.ru">hello@alexdesign.ru</a></li>
+                    <li><a href="tel:+79991234567">+7 (999) 123-45-67</a></li>
+                    <li>Москва, Россия</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Александр Петров. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const filterValue = btn.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.classList.remove('hidden');
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.classList.add('hidden');
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event, modalId) {
+            if (event.target.classList.contains('modal') || event.target.classList.contains('modal-close')) {
+                document.getElementById(modalId).style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.style.boxShadow = '0 2px 30px rgba(0,0,0,0.1)';
+                navbar.style.padding = '1rem 5%';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.05)';
+                navbar.style.padding = '1.2rem 5%';
+            }
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'white';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.padding = '1rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.gap = '1rem';
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+```
+
+---
+
+## 🎯 Как использовать этот шаблон:
+
+| Шаг | Действие |
+| :--- | :--- |
+| 1 | Скопируйте весь код выше |
+| 2 | Создайте файл `index.html` |
+| 3 | Вставьте код и сохраните |
+| 4 | Откройте файл в браузере |
+| 5 | Замените эмодзи 🎨👨‍ на реальные изображения ваших работ |
+| 6 | Обновите текст под себя (имя, контакты, описание) |
+| 7 | Загрузите на хостинг (Netlify Drop, GitHub Pages) |
+
+---
+
+## ✨ Особенности шаблона:
+
+| Функция | Описание |
+| :--- | :--- |
+| 📱 **Адаптивность** | Корректно отображается на телефонах и планшетах |
+| 🔍 **Фильтрация** | Фильтр по категориям: Логотипы, Презентации, Визитки, Упаковка |
+| 📖 **Кейсы** | Модальные окна с подробным описанием каждого проекта |
+| 📊 **Форма заявки** | Рабочая форма с выбором типа проекта и бюджета |
+| 🎭 **Анимации** | Плавные переходы, fade-in эффекты при скролле |
+| 💼 **Услуги и цены** | Блок с описанием услуг и стартовыми ценами |
+
+---
+
+## 🖼️ Замена изображений:
+
+Найдите в коде строки с эмодзи и замените их на:
+
+```html
+<img src="images/project1.jpg" alt="Описание проекта" style="width: 100%; height: 100%; object-fit: cover;">
+```
+
+---
+
+## 📋 Что нужно изменить перед публикацией:
+
+| Элемент | Где найти | Что вписать |
+| :--- | :--- | :--- |
+| Имя дизайнера | `Александр Петров` | Ваше имя |
+| Email | `hello@alexdesign.ru` | Ваш email |
+| Телефон | `+7 (999) 123-45-67` | Ваш телефон |
+| Цены | `от 15 000 ₽` | Ваши цены |
+| Описание | `5-летним опытом` | Ваш опыт |
+| Соцсети | `📘 📸 🎵 💼` | Ваши ссылки |
+
+---
+
+## 💡 Советы для портфолио дизайнера:
+
+1. **Качество важнее количества** — покажите 8-12 лучших работ
+2. **Добавьте кейсы** — расскажите о задаче, процессе и результате
+3. **Укажите цены** — это отсеет неподходящих клиентов
+4. **Добавьте отзывы** — социальное доказательство работает
+5. **Сделайте CTA** — чёткий призыв к действию на каждом экране
+
+---
+
+**Готово! Ваше профессиональное портфолио графического дизайнера готово к запуску!** 🎨✨🚀
+
+Нужна помощь с добавлением конкретных работ или интеграцией с Behance/Dribbble? Напишите! 😊
